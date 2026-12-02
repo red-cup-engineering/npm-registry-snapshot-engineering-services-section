@@ -33,7 +33,8 @@ The snapshot's generated `latest` tag selects its greatest admitted SemVer
 precedence, including prereleases. Build metadata does not affect SemVer
 precedence; equal-precedence identities use ASCII lexical order as a
 reproducible tie-breaker. Assembly, base exclusions and independent verification
-share the same version rules through npm's `semver` implementation.
+share the npm package version admission service. They retain the historical
+numeric prerelease comparison for compatibility with already assembled snapshots.
 
 The native end-to-end test uses Node >=24 and npm 11, creates actual tarballs,
 serves an isolated snapshot, generates two equal locks and performs `npm ci`
