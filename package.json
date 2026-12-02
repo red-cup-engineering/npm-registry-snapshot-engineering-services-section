@@ -18,7 +18,7 @@
   "dependencies": {
     "@red-cup-engineering/npm-registry-engineering-services-section": "^0.1.3",
     "@red-cup-engineering/npm-registry-read-service": "^0.1.5",
-    "@red-cup-engineering/npm-package-version-admission-service": "0.2.5-dev.0"
+    "@red-cup-engineering/npm-package-version-admission-service": "0.2.5-dev.1"
   },
   "devDependencies": {
     "@red-cup-engineering/jsnode-package-engineering-services-section": "^0.6.2"

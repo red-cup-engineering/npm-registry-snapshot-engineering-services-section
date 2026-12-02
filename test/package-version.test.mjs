@@ -11,11 +11,11 @@ test("registry releases admit canonical exact versions", () => {
   }
 });
 
-test("snapshot latest and receipt order follow SemVer and preserve build identities", () => {
+test("snapshot order preserves historical numeric prerelease and build identities", () => {
   const ascending = [
     "1.2.3-0",
-    "1.2.3-999999999999999999.z",
     "1.2.3-1000000000000000000.a",
+    "1.2.3-999999999999999999.z",
     "1.2.3-dev.2",
     "1.2.3-dev.10",
     "1.2.3",

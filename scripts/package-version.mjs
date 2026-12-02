@@ -1,8 +1,8 @@
-import { compareVersions, isExactVersion } from "@red-cup-engineering/npm-package-version-admission-service/semver-range";
+import { compareVersionsWithLegacyNumericPrerelease, isExactVersion } from "@red-cup-engineering/npm-package-version-admission-service/semver-range";
 
 export { isExactVersion };
 
-/** SemVer precedence; lexical identity breaks build-metadata ties deterministically. */
+/** Preserve historical snapshot precedence and lexical identity tie-breaking. */
 export function versionOrder(left, right) {
-  return compareVersions(left, right) || (left < right ? -1 : left > right ? 1 : 0);
+  return compareVersionsWithLegacyNumericPrerelease(left, right) || (left < right ? -1 : left > right ? 1 : 0);
 }
