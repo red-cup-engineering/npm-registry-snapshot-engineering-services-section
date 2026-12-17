@@ -141,7 +141,7 @@ export async function verifyPackageRegistrySnapshot({ registryDirectory }) {
     if (error instanceof SyntaxError) throw new TypeError("registry-receipt.json is not valid JSON");
     throw error;
   }
-  if (receipt?.type !== "SemioticVoxelPackageRegistryReceipt" || receipt?.version !== 2) {
+  if (!["PackageRegistryReceipt", "SemioticVoxelPackageRegistryReceipt"].includes(receipt?.type) || receipt?.version !== 2) {
     defect(defects, "RECEIPT_SCHEMA", { actualType: receipt?.type ?? null, actualVersion: receipt?.version ?? null });
   }
   const registry = exactUrl(receipt?.registry);
@@ -314,7 +314,7 @@ export async function verifyPackageRegistrySnapshot({ registryDirectory }) {
   const sorted = sortedDefects(defects);
   if (sorted.length) throw new PackageRegistrySnapshotVerificationError(sorted);
   return Object.freeze({
-    type: "SemioticVoxelPackageRegistrySnapshotVerificationReport",
+    type: "PackageRegistrySnapshotVerificationReport",
     version: 1,
     registry,
     packageCount: names.size,

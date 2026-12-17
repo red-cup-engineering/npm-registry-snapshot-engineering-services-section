@@ -145,7 +145,7 @@ export async function assemblePackageRegistrySnapshot({ releases, outputDirector
     entries.sort((left, right) => left.name.localeCompare(right.name) || versionOrder(left.version, right.version));
     const scopes = [...new Set(entries.filter(({ name }) => name.startsWith("@")).map(({ name }) => name.slice(1, name.indexOf("/"))))].sort();
     await writeFile(join(staging, "client.npmrc"), [`registry=${base.href}`, ...scopes.map((scope) => `@${scope}:registry=${base.href}`), "audit=false", "fund=false", ""] .join("\n"));
-    const receipt = { type: "SemioticVoxelPackageRegistryReceipt", version: 2, registry: base.href, packages: entries,
+    const receipt = { type: "PackageRegistryReceipt", version: 2, registry: base.href, packages: entries,
       ...(requiredTimes.length ? { publicationTimeRequired: requiredTimes } : {}), packageCount: new Set(entries.map(({ name }) => name)).size, scopes, ...(compute === undefined ? {} : { compute }) };
     await writeFile(join(staging, "registry-receipt.json"), `${JSON.stringify(receipt, null, 2)}\n`);
     await verifyPackageRegistrySnapshot({ registryDirectory: staging });
